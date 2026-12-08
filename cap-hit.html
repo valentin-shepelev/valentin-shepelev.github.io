@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHL Cap Hit Model | Valentin Shepelev</title>
+<meta name="description" content="A model that prices NHL skater seasons and flags contracts.">
+<link rel="icon" type="image/png" href="img/icon.png?v=1796678002">
+<link rel="apple-touch-icon" href="img/icon_touch.png?v=1796678002">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NHL Cap Hit Model | Valentin Shepelev">
+<meta property="og:description" content="A model that prices NHL skater seasons and flags contracts.">
+<meta property="og:url" content="https://valentin-shepelev.github.io/cap-hit.html">
+<meta property="og:image" content="https://valentin-shepelev.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1796743168">
+</head>
+<body class="">
+<header><div class="wrap">
+  <a class="brand" href="index.html">Valentin Shepelev</a>
+  <nav class="menu"><a href="index.html#now">Work</a><a href="index.html#projects">Projects</a><a href="about.html">About</a><a href="channel.html"><span class="vsname"><b>vs__</b><i>hockey</i></span></a><a href="resume.html" class="cv">Resume</a></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div class="kicker">NHL contracts &middot; Python &middot; CatBoost</div><h1>Is this contract worth the money?</h1><p>Two players can cost a club the same and bring very different seasons. I built a model to see where pay and play drift apart.</p><p><a class="btn solid" href="files/NHL_Cap_Hit_Model.pdf">Presentation</a><a class="btn" href="https://github.com/valentin-shepelev/nhl-cap-hit-prediction">Code on GitHub</a></p></div><div class="step"><h2>Data</h2><div class="article"><p>2,310 skater seasons from 2023/24 to 2025/26, built from public NHL, HockeyStats and contract data. It covers scoring, ice time and role, skating and shooting speed, and the terms of each deal.</p></div></div><div class="step"><h2>Method</h2><div class="article"><p>Every NHL team has a spending limit called the salary cap, and a player's cap hit is the part of it their contract takes up each season. The model learned from the first two seasons how the league pays, then priced 2025/26, a season it had never seen. A big gap between the real price and the expected one is worth a look, and for every player I can see what pushed the estimate up or down.</p></div></div><div class="step"><h2>How close it gets</h2><div class="article"><div class="figures"><div><b>$0.77M</b>average miss on cap hit</div><div><b>71%</b>of players land within $1M</div><div><b>778</b>players checked in 2025/26</div></div><a class="chart narrow" href="img/caphit_fit.jpg?v=1796675634" target="_blank" title="Open full size"><img src="img/caphit_fit.jpg?v=1796675634" alt="Actual against expected cap hit" loading="lazy"></a></div></div><div class="step"><h2>What I found</h2><div class="article"><p>Contract length sets the price band. Performance and role move a player inside it, and in the biggest cases they matter more than length.</p><a class="chart" href="img/caphit_drivers.jpg?v=1796675634" target="_blank" title="Open full size"><img src="img/caphit_drivers.jpg?v=1796675634" alt="What moves expected pay" loading="lazy"></a><p>The widest gaps make a short list on both sides, below the model and above it.</p><a class="chart narrow" href="img/caphit_below.jpg?v=1796676967" target="_blank" title="Open full size"><img src="img/caphit_below.jpg?v=1796676967" alt="Biggest gaps: paid below the model" loading="lazy"></a><a class="chart narrow" href="img/caphit_above.jpg?v=1796676967" target="_blank" title="Open full size"><img src="img/caphit_above.jpg?v=1796676967" alt="Biggest gaps: paid above the model" loading="lazy"></a></div></div><div class="step"><h2>Limits</h2><div class="article"><p>The model prices one season, not a career. It knows nothing about injuries or negotiating leverage, goalies are left out, and rookie deals are capped by rule. A gap opens a question. It doesn't answer it.</p></div></div><div class="next"><a href="index.html#projects">&larr; All projects</a><a href="khl.html">Next: Seven kinds of players &rarr;</a></div>
+</main>
+<footer><div class="wrap">
+  <h2>Get in touch</h2>
+  <div class="links"><a href="mailto:shv66@bu.edu">shv66@bu.edu</a><a href="https://www.linkedin.com/in/valentin-shepelev">LinkedIn</a><a href="https://github.com/valentin-shepelev">GitHub</a><a href="https://www.tiktok.com/@vs__hockey">TikTok</a></div>
+</div></footer>
+</body>
+</html>
