@@ -614,3 +614,20 @@ nav.menu:has(.drop:hover) .drop:not(:hover) .sub { visibility: hidden; opacity: 
 .logo-link span { font-size: 13px; padding: 4px 16px; }
 
 p, li, figcaption { text-wrap: pretty; }
+
+/* переходы справа от вступления на главной */
+.lead-row { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 300px); justify-content: space-between; align-items: center; gap: 24px 40px; }
+.goto { display: grid; gap: 14px; }
+.goto a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 4px 12px; padding: 18px 20px; border: 1.5px solid var(--ink); text-decoration: none; color: var(--ink); transition: transform .2s; }
+.goto a:hover { transform: translateY(-3px); }
+.goto b { font: 600 20px var(--serif); }
+.goto img { height: 20px; width: auto; max-width: 100%; justify-self: start; }
+.goto small { grid-column: 1; font: 500 13px var(--mono); color: var(--soft); }
+.goto i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 22px; color: var(--red); }
+.goto a.dark { background: #0a1024; border-color: #3d8bff; box-shadow: 0 0 18px rgba(61, 139, 255, .35); }
+.goto a.dark small { color: #a9b8da; }
+.goto a.dark i { color: #ff7a2f; }
+#choosi, #channel { scroll-margin-top: 64px; }
+@media (max-width: 960px) { .lead-row { grid-template-columns: minmax(0, 1fr); } .goto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .goto { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .goto a { transition: none; } }
