@@ -39,8 +39,8 @@ p + p { margin-top: 16px; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 .btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
 
-.strip { display: flex; flex-wrap: wrap; gap: 10px 48px; padding: 16px 0; border-block: 1px solid var(--ink);
-  font: 400 15px var(--mono); }
+.strip { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 10px 16px; padding: 16px 0; border-block: 1px solid var(--ink);
+  font: 400 14px var(--mono); white-space: nowrap; }
 .strip b { color: var(--red); font-weight: 600; margin-right: 8px; }
 
 section.block { padding: 72px 0 0; }
@@ -342,7 +342,7 @@ body.neon { overflow-x: clip; }
 .channel-pill b { margin-left: 8px; font-size: 20px; color: #ff7a2f; }
 
 /* четыре пункта в полоске: в узком окне по два в ряд */
-@media (max-width: 960px) { .strip { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 10px 24px; } }
+@media (max-width: 1160px) { .strip { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 10px 24px; } }
 @media (max-width: 520px) { .strip { grid-template-columns: auto; justify-content: start; } }
 
 .hero .about-link { display: inline-block; margin-top: 8px; font: 500 15px var(--mono); color: var(--red); text-underline-offset: 4px; }
@@ -539,7 +539,7 @@ nav.menu a.cv:hover, nav.menu a.cv[aria-current] { background: var(--red); color
 @media (max-width: 520px) { .strip { font-size: min(14px, 3.4vw); } .strip span { white-space: nowrap; } }
 
 /* под фото: метка, программа, а ниже вуз и год */
-.strip span { display: grid; grid-template-columns: 3.4em auto; align-content: start; }
+.strip span { display: grid; grid-template-columns: 2.8em auto; align-content: start; }
 .strip small { grid-column: 2; font-size: .85em; color: var(--soft); }
 
 /* победа в хакатоне: плашка со звездой внутри, не растянута; звезда и текст вровень с соседними строками */
@@ -551,7 +551,7 @@ nav.menu a.cv:hover, nav.menu a.cv[aria-current] { background: var(--red); color
 /* левый край плашки под названиями вузов (столбик 3.4em), звезда внутри */
 .strip .win { grid-template-columns: auto auto; margin: -6px 0; padding: 6px 14px 6px 10px; }
 .strip .win small { display: block; }
-@media (max-width: 520px) { .strip .win { margin: 0 0 0 3.4em; } }
+@media (max-width: 520px) { .strip .win { margin: 0 0 0 2.8em; } }
 
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes logo-turn { to { --turn: 360deg; } }
