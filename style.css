@@ -463,7 +463,7 @@ body.neon { overflow-x: clip; }
 .spy a:hover { color: var(--ink); }
 .spy a[aria-current] { color: var(--red); font-weight: 600; }
 .spy i { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--red); transform-origin: left; transform: scaleX(0); }
-#now, #projects, #skills { scroll-margin-top: -20px; }
+#now, #projects, #skills, #behind, #videos, #posts { scroll-margin-top: -20px; }
 @media (prefers-reduced-motion: reduce) { .spy { transition: none; } }
 
 /* название канала в тексте: цвета канала; на бумаге чуть темнее, чтобы читалось */
