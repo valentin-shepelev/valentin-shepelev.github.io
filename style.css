@@ -495,6 +495,7 @@ body.neon .vsname i, footer .vsname i { color: #ff7a2f; }
 
 /* главная: над чем работал, тихий список под плашками с цифрами */
 .worked { margin-top: 40px; }
+.part + .worked { margin-top: 18px; }
 .worked > .kicker { padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
 .worked > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid #cfc8b8; }
 .worked h4 { font: 600 19px var(--serif); }
