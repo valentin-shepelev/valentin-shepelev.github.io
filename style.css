@@ -526,3 +526,7 @@ nav.menu a.cv:hover, nav.menu a.cv[aria-current] { background: var(--red); color
 .jump { display: grid; grid-template-columns: 1fr 1fr; max-width: 336px; }
 .jump a { text-align: center; }
 .jump a:first-child { grid-column: 1 / -1; }
+
+/* даты работы не рвутся; на телефоне отдельной строкой */
+.dates { white-space: nowrap; }
+@media (max-width: 520px) { .dates { display: block; } }
