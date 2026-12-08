@@ -527,6 +527,23 @@ nav.menu a.cv:hover, nav.menu a.cv[aria-current] { background: var(--red); color
 .jump a { text-align: center; }
 .jump a:first-child { grid-column: 1 / -1; }
 
-/* даты работы не рвутся; на телефоне отдельной строкой */
-.dates { white-space: nowrap; }
-@media (max-width: 520px) { .dates { display: block; } }
+/* должность и даты: на телефоне одной строкой, мельче и без слова Work */
+@media (max-width: 520px) { .job { font-size: 11px; letter-spacing: 0.04em; } .job span { display: none; } }
+
+/* строки под фото: на телефоне каждая помещается в одну */
+@media (max-width: 520px) { .strip { font-size: min(14px, 3.4vw); } .strip span { white-space: nowrap; } }
+
+/* под фото: метка, программа, а ниже вуз и год */
+.strip span { display: grid; grid-template-columns: 3.4em auto; align-content: start; }
+.strip small { grid-column: 2; font-size: .85em; color: var(--soft); }
+
+/* победа в хакатоне: плашка со звездой внутри, не растянута; звезда и текст вровень с соседними строками */
+.strip .win { width: max-content; align-self: flex-start; padding: 6px 14px 6px 10px; margin: -6px 0 -6px -10px; background: var(--red); color: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.strip .win b, .strip .win small { color: inherit; }
+.strip .win em { font-style: normal; font-weight: 600; }
+.strip .win small { display: block; font-weight: 400; }
+@media (max-width: 520px) { .strip .win { margin-block: 0; } }
+/* левый край плашки под названиями вузов (столбик 3.4em), звезда внутри */
+.strip .win { grid-template-columns: auto auto; margin: -6px 0; padding: 6px 14px 6px 10px; }
+.strip .win small { display: block; }
+@media (max-width: 520px) { .strip .win { margin: 0 0 0 3.4em; } }
