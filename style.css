@@ -631,3 +631,26 @@ p, li, figcaption { text-wrap: pretty; }
 @media (max-width: 960px) { .lead-row { grid-template-columns: minmax(0, 1fr); } .goto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .goto { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .goto a { transition: none; } }
+
+/* ===== «Ночной лёд» (10.12.2026): страницы канала в цветах английской аватарки vs__hockey, между рабочим сайтом (#0a1024) и постами (третий заход 10.12: «темнее, но не как раньше»).
+   Фон: синий сверху (#121f3c) в тёмно-синий (#0b132b), слабый голубой свет сверху по центру. Плашки и графики
+   остаются тёмными (#0a1024): на синем фоне они работают как подложка. Текст светлее, синие заголовки светлее. */
+body.neon { --night-top: #121f3c; --night-bot: #0b132b; --paper: var(--night-bot); --soft: #c6d2ec;
+  background: radial-gradient(ellipse 900px 520px at 50% 0, rgba(170, 210, 255, .08), transparent 70%) no-repeat,
+    linear-gradient(180deg, var(--night-top) 0, var(--night-bot) 1500px) no-repeat, var(--night-bot); }
+body.neon h1 .blue, body.neon .vsname b { color: #5b9fff; }
+body.neon .banner p { color: #e2eaff; }
+.banner::after { background: linear-gradient(90deg, rgba(9, 15, 33, .78) 0%, rgba(9, 15, 33, .62) 50%, rgba(9, 15, 33, .15) 74%, rgba(9, 15, 33, 0) 100%); }
+@media (max-width: 520px) { .banner::after { background: linear-gradient(180deg, rgba(9, 15, 33, .3) 0%, rgba(9, 15, 33, .72) 30%, rgba(9, 15, 33, .72) 80%, rgba(9, 15, 33, 0) 100%); } }
+.banner::after { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 30%, #000 55%, transparent 100%); }   /* затемнение плавно входит сверху и уходит вниз: без полос у шапки и под банером */
+.logo-link span { background: rgba(9, 15, 33, .8); }
+body.neon footer { background: #070d22; }
+/* блок канала на главной и карточка-переход: тот же синий фон и плашка канала в шапке главной */
+.feature { background: radial-gradient(circle at 78% 45%, rgba(255, 122, 47, .22), transparent 52%) padding-box,
+    radial-gradient(circle at 55% 60%, rgba(61, 139, 255, .3), transparent 55%) padding-box,
+    linear-gradient(180deg, #121f3c, #0b132b) padding-box, linear-gradient(120deg, #3d8bff, #ff7a2f) border-box; }
+.feature p { color: #d6e0f4; }
+.feature .facts div, .channel-pill small, .goto a.dark small { color: #c6d2ec; }
+.goto a.dark { background: linear-gradient(180deg, #121f3c, #0b132b); }
+.channel-pill { background: linear-gradient(180deg, #121f3c, #0b132b) padding-box,
+    conic-gradient(from var(--turn), #3d8bff, #9fd0ff, #3d8bff, #ff7a2f, #ffd0a8, #ff7a2f, #3d8bff) border-box; }
