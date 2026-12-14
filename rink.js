@@ -153,10 +153,12 @@ function placeName(ax, ay) {                   // ax, ay в координата
   if (ax < -25) return 'From their own end';
   if (ax < 25) return 'From the neutral zone';
   if (d <= 11) return 'Right in front of the net';
-  if (ax >= 54 && Math.abs(ay) <= 12) return 'From the slot';
   if (Math.hypot(ax - 69, Math.abs(ay) - 22) <= 15) return 'From the faceoff circle';
-  if (ax < 45) return 'From the blue line';
+  if (ax < 40) return 'From the blue line';
   if (ax >= 80) return 'From a sharp angle';
+  // по центру между кругами это слот, дальше от ворот верхний слот; крыло только сбоку
+  if (ax >= 54 && Math.abs(ay) <= 12) return 'From the slot';
+  if (ax < 54 && Math.abs(ay) <= 15) return 'From the high slot';
   return 'From the wing';
 }
 
