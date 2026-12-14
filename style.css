@@ -389,7 +389,7 @@ body.neon { overflow-x: clip; }
 /* цифры как в постах: без рамок, крупные наклонные числа и косые черты между ними */
 .numbers { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; padding: 20px 0;
   border-top: 2px solid #3d8bff; border-bottom: 1px solid rgba(143, 166, 216, .35); }
-.numbers div { display: flex; align-items: center; gap: 10px; font: 400 13px/1.35 var(--mono); color: var(--soft); max-width: 36%; }
+.numbers div { display: flex; align-items: center; gap: 10px; font: 400 13px/1.35 var(--mono); color: var(--soft); }
 .numbers div + div::before { content: ""; width: 2px; height: 46px; margin-right: 12px; background: rgba(143, 166, 216, .4); transform: skewX(-18deg); flex: none; }
 .numbers b { font: italic 400 clamp(30px, 5.5vw, 50px)/1 var(--serif); color: #eaf1ff; }
 .numbers div:first-child b { color: #3d8bff; }
@@ -570,10 +570,15 @@ body .btn.tiktok { background: #000; border-color: #000; color: #fff; box-shadow
 body .btn.tiktok:hover, body .btn.tiktok:focus-visible { background: #000; border-color: #fff; color: #fff; box-shadow: -6px 0 22px rgba(37, 244, 238, .8), 6px 0 22px rgba(254, 44, 85, .8); }
 .btn.tiktok svg { width: 18px; height: 18px; margin-right: 10px; vertical-align: -3px; fill: #fff; filter: drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55); }
 
-/* телефон: три цифры в ряд, подпись под числом */
-@media (max-width: 520px) {
+/* узкое окно и телефон: три равные колонки, подпись под числом */
+@media (max-width: 760px) {
   .numbers { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .numbers div { flex: 1; flex-direction: column; gap: 6px; max-width: none; text-align: center; font-size: 11px; }
+  .numbers div { flex: 1; flex-direction: column; gap: 6px; text-align: center; position: relative; }
+  .numbers div + div::before { position: absolute; left: -5px; top: 10px; margin: 0; }
+}
+@media (max-width: 520px) {
+  .numbers div { font-size: min(11px, 2.9vw); }
+  .numbers div + div::before { display: none; }
   .numbers b { font-size: clamp(24px, 7.2vw, 34px); }
 }
 
@@ -654,3 +659,32 @@ body.neon footer { background: #070d22; }
 .goto a.dark { background: linear-gradient(180deg, #121f3c, #0b132b); }
 .channel-pill { background: linear-gradient(180deg, #121f3c, #0b132b) padding-box,
     conic-gradient(from var(--turn), #3d8bff, #9fd0ff, #3d8bff, #ff7a2f, #ffd0a8, #ff7a2f, #3d8bff) border-box; }
+
+/* площадка с бросками на странице канала (site/rink.js) */
+.rk { max-width: 900px; margin: 48px auto 0; }
+.rk-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; padding: 20px 0; border-top: 2px solid #3d8bff; }
+.rk-totals b { display: block; font: 700 clamp(28px, 6vw, 46px)/1 "Barlow Condensed", var(--sans); color: #eaf1ff; }
+.rk-totals div:first-child b { color: #5b9fff; }
+.rk-totals div:last-child b { color: #ff7a2f; }
+.rk-totals span { display: block; margin-top: 3px; font: 400 clamp(11px, 1.8vw, 14px)/1.35 var(--sans); color: var(--soft); }
+.rk-readout { position: relative; height: 118px; }
+.rk-card { position: absolute; bottom: 0; width: 290px; max-width: 100%; text-align: center; transition: left .55s cubic-bezier(.3,.7,.2,1); }
+.rk-card > p { margin: 0; animation: rk-up .5s cubic-bezier(.2,.7,.2,1) both; }
+.rk-card .rk-where { font: 400 14px/1.5 var(--sans); color: #ff9a5c; }
+.rk-card .rk-big { font: 700 52px/1.05 "Barlow Condensed", var(--sans); color: #eaf1ff; animation-delay: .07s; }
+.rk-card .rk-what { font: 400 14px/1.45 var(--sans); color: var(--soft); padding-bottom: 6px; animation-delay: .14s; }
+.rk svg { display: block; width: 100%; height: auto; overflow: visible; }
+#rk-hit { cursor: crosshair; }
+#rk-beam { stroke-dasharray: 1; }
+#rk-beam.go { animation: rk-draw .55s cubic-bezier(.4,0,.2,1) both; }
+.rk-ring { transform-box: fill-box; transform-origin: center; animation: rk-ring 2.4s ease-out infinite; }
+.rk-spots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.rk-spots button { font: 500 13px var(--sans); color: #eaf1ff; background: none; border: 1px solid rgba(160,185,240,.45); border-radius: 20px; padding: 6px 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+.rk-spots button:hover, .rk-spots button[aria-pressed="true"] { background: rgba(61,139,255,.25); border-color: #5b9fff; }
+.rk-spots button:focus-visible { outline: 2px solid #ff9a5c; outline-offset: 2px; }
+.rk-hint { margin: 10px auto 0; max-width: 560px; text-align: center; font: 400 13px/1.5 var(--sans); color: var(--soft); }
+@keyframes rk-up { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rk-draw { from { stroke-dashoffset: 1; } }
+@keyframes rk-ring { 0% { opacity: .9; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(1.8); } }
+@media (max-width: 520px) { .rk { margin-top: 8px; } }
+@media (prefers-reduced-motion: reduce) { .rk-card, .rk-card > p, #rk-beam.go, .rk-ring { animation: none; transition: none; } }
