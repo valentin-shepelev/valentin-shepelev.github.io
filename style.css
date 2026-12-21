@@ -709,3 +709,6 @@ body.neon footer { background: #070d22; }
   .feature .go { margin-top: 16px; }
   .feature .stack { justify-self: center; width: 100%; max-width: 270px; }
 }
+
+/* шапка на телефоне по центру */
+@media (max-width: 520px) { header .wrap, nav.menu { justify-content: center; } }
