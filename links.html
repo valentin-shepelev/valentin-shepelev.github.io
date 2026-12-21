@@ -23,6 +23,9 @@
   .links .btn.web { background: var(--red); border-color: var(--red); color: #fff; }
   .links .btn.in { background: #0a66c2; border-color: #0a66c2; color: #fff; }
   .links .btn.gh { background: #24292f; border-color: #24292f; color: #fff; }
+  .links .mini { display: flex; gap: 12px; margin-top: 8px; }
+  .links .mini .btn { flex: 1; margin: 0; padding: 11px 8px; font-size: 14px; }
+  .links .mini .btn svg { width: 18px; height: 18px; }
 </style>
 </head>
 <body>
@@ -34,6 +37,10 @@
   <a class="btn in" href="https://www.linkedin.com/in/valentin-shepelev"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span>LinkedIn</span></a>
   <a class="btn gh" href="https://github.com/valentin-shepelev"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
   <a class="btn tiktok" href="https://www.tiktok.com/@vs__hockey" aria-label="TikTok: vs__hockey"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6.05.9.13V9.25a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.6 1.47V6.8a4.7 4.7 0 0 1-4.6-4.8z"/></svg><img src="img/wordmark.svg" alt="vs__hockey"></a>
+  <div class="mini">
+    <a class="btn" href="mailto:shv66@bu.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg><span>Email</span></a>
+    <a class="btn" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 16h6"/></svg><span>Resume</span></a>
+  </div>
 </main>
 </body>
 </html>
