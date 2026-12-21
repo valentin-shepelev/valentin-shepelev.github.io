@@ -270,6 +270,7 @@ body.neon { overflow-x: clip; }
   .hero .photo { order: -1; width: min(230px, 70%); justify-self: center; margin-right: 14px; }
   .hero { text-align: center; }
   .hero .channel-pill { margin-inline: auto; text-align: left; }
+  .hero .jump { margin-inline: auto; }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
 
